@@ -1,38 +1,52 @@
-
 document.addEventListener('DOMContentLoaded', () => {
-    const printBtn = document.querySelector('.print-pdf-btn');
-    if (printBtn) {
-        printBtn.addEventListener('click', function() {
-            const url = this.getAttribute('data-url');
-            
-            if (!url) {
-                console.error("Błąd: Brak adresu URL do pliku PDF.");
-                return;
-            }
+  const contactForm = document.getElementById('contactForm');
+  const nameInput = document.getElementById('name');
+  const emailInput = document.getElementById('email');
+  const messageInput = document.getElementById('message');
 
-            const iframe = document.createElement('iframe');
-            
-          
-            iframe.style.position = 'fixed';
-            iframe.style.right = '0';
-            iframe.style.bottom = '0';
-            iframe.style.width = '0';
-            iframe.style.height = '0';
-            iframe.style.border = 'none';
-            
-          
-            iframe.src = url; 
+  const nameError = document.getElementById('nameError');
+  const emailError = document.getElementById('emailError');
+  const messageError = document.getElementById('messageError');
 
-            document.body.appendChild(iframe);
+  if (contactForm) {
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault(); 
 
-            iframe.onload = () => {
-                iframe.contentWindow.focus();
-                iframe.contentWindow.print();
+      let isValid = true; 
 
-                setTimeout(() => {
-                    document.body.removeChild(iframe);
-                }, 1000);
-            };
-        });
-    }
+      nameError.textContent = '';
+      emailError.textContent = '';
+      messageError.textContent = '';
+
+      if (nameInput.value.trim().length < 3) {
+        nameError.textContent = 'Imię musi mieć co najmniej 3 znaki.';
+        isValid = false;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = 'Podaj poprawny adres e-mail.';
+        isValid = false;
+      }
+
+      if (messageInput.value.trim().length < 10) {
+        messageError.textContent = 'Wiadomość musi mieć co najmniej 10 znaków.';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Wiadomość została pomyślnie wysłana! (Symulacja)');
+        contactForm.reset(); 
+      }
+    });
+
+    [nameInput, emailInput, messageInput].forEach(input => {
+      input.addEventListener('input', () => {
+        const errorSpan = document.getElementById(input.id + 'Error');
+        if (errorSpan) {
+          errorSpan.textContent = ''; 
+        }
+      });
+    });
+  }
 });

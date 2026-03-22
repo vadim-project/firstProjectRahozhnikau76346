@@ -121,16 +121,37 @@ Cenię efektywną komunikację w zespole, przejrzyste zasady współpracy oraz j
     </section>
     
 
-    <section class="contact-form">
+   <section class="contact-form" id="contact">
       <div class="bio">
         <h5>Skontaktuj się ze mną</h5>
-        <ul>Social Media</ul>
-          <li><a href="https://www.instagram.com/vadim_rogoznikau/">Instagram</a></li>
+        <p>Social Media:</p>
+        <ul>
+          <li><a href="https://www.instagram.com/vadim_rogoznikau/" target="_blank">Instagram</a></li>
           <li><a href="tel:+48453335530">Telefon</a></li>
           <li><a href="mailto:vadim.rogozhnikov2002@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/vadzim-rahozhnikau-61036a37b/">Linkedin</a></li>
+          <li><a href="https://www.linkedin.com/in/vadzim-rahozhnikau-61036a37b/" target="_blank">Linkedin</a></li>
         </ul>
       </div>
+
+      <form id="contactForm" novalidate>
+        <fieldset>
+          <legend>Napisz do mnie</legend>
+
+          <label for="name">Imię i nazwisko:</label>
+          <input type="text" id="name" name="name" placeholder="Jan Kowalski">
+          <span class="error-message" id="nameError" style="color: red; font-size: 0.8em; display: block; margin-bottom: 10px;"></span>
+
+          <label for="email">Adres E-mail:</label>
+          <input type="email" id="email" name="email" placeholder="jan@example.com">
+          <span class="error-message" id="emailError" style="color: red; font-size: 0.8em; display: block; margin-bottom: 10px;"></span>
+
+          <label for="message">Wiadomość:</label>
+          <textarea id="message" name="message" rows="4" placeholder="Twoja wiadomość..."></textarea>
+          <span class="error-message" id="messageError" style="color: red; font-size: 0.8em; display: block; margin-bottom: 10px;"></span>
+
+          <input type="submit" value="Wyślij wiadomość">
+        </fieldset>
+      </form>
     </section>
 
     <footer class="footer">
